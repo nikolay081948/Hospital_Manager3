@@ -1,5 +1,6 @@
 ﻿using Data_Hospital_Manager.Configurations;
 using Data_Hospital_Manager.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Data_Hospital_Manager
 {
-    public class HospitalDbContext:DbContext
+    public class HospitalDbContext:IdentityDbContext
     {
         public HospitalDbContext(DbContextOptions<HospitalDbContext> options)
             : base(options)
@@ -33,6 +34,7 @@ namespace Data_Hospital_Manager
                 .WithMany(p => p.DoctorPatients)
                 .HasForeignKey(dp => dp.PatientId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.ApplyConfiguration(new HosptalConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }
